@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSCP 2106 - Саясаттану | Толық Платформа</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --deep-navy: #0a1628;
+            --rich-blue: #1e3a8a;
+            --gold: #c9a858;
+            --light-gold: #e5d5a1;
+            --cream: #faf8f3;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--rich-blue) 100%);
+            color: white;
+            padding: 3rem 6% 4rem;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .course-code {
+            color: var(--gold);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .week-card {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .week-header {
+            background: linear-gradient(135deg, var(--deep-navy), var(--rich-blue));
+            color: white;
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .week-header:hover {
+            background: linear-gradient(135deg, var(--rich-blue), var(--deep-navy));
+        }
+        
+        .week-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+        }
+        
+        .week-number {
+            background: var(--gold);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+        
+        .expand-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .week-card.active .expand-icon {
+            transform: rotate(180deg);
+        }
+        
+        .week-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .week-card.active .week-content {
+            max-height: 10000px;
+        }
+        
+        .week-body {
+            padding: 2rem;
+        }
+        
+        .theory-section {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .theory-section h3 {
+            color: var(--deep-navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .definition-box {
+            background: #e8f4f8;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--rich-blue);
+            margin: 1rem 0;
+        }
+        
+        .key-concepts {
+            background: #fff9e6;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+            margin: 1rem 0;
+        }
+        
+        .example-box {
+            background: #f0fdf4;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--success);
+            margin: 1rem 0;
+        }
+        
+        .theory-content h4 {
+            color: var(--rich-blue);
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .theory-content ul, .theory-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .theory-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .video-section {
+            margin: 2rem 0;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .video-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .video-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--border);
+        }
+        
+        .question {
+            margin-bottom: 2rem;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--deep-navy);
+        }
+        
+        .option {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: var(--cream);
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .option:hover {
+            background: var(--light-gold);
+        }
+        
+        .option.correct {
+            background: #d1fae5;
+            border: 2px solid var(--success);
+        }
+        
+        .option.incorrect {
+            background: #fee2e2;
+            border: 2px solid var(--error);
+        }
+        
+        .btn {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0.5rem;
+        }
+        
+        .btn:hover {
+            background: #b89748;
+        }
+        
+        .test-result {
+            display: none;
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .test-result.show {
+            display: block;
+        }
+        
+        .score {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        
+        footer {
+            background: var(--deep-navy);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .week-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span class="course-code">PSCP 2106</span> Саясаттану</h1>
+        <p>Толық оқыту платформасы - 15 апта</p>
+    </header>
+    
+    <div class="container">
+        <!-- Week 1 -->
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">1-апта</span>
+                    <h2 class="week-title">Саясаттану пәні және әдістері</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Теориялық материал</h3>
+                        <div class="theory-content">
+                            <div class="definition-box">
+                                <strong>Саясаттану</strong> - билік, мемлекет, саяси институттар мен үдерістерді зерттейтін ғылым.
+                            </div>
+                            
+                            <h4>Саясаттанудың дамуы:</h4>
+                            <ul>
+                                <li><strong>Антикалық кезең:</strong> Платон мен Аристотель саяси ойдың негізін қалады</li>
+                                <li><strong>Орта ғасыр:</strong> Н.Макиавелли қазіргі саясаттануды бастады (1513 ж.)</li>
+                                <li><strong>Жаңа заман:</strong> Т.Гоббс, Дж.Локк, Ж.-Ж.Руссо әлеуметтік келісім теориясын дамытты</li>
+                                <li><strong>XIX-XX ғ.:</strong> Саясаттану дербес ғылым болды</li>
+                            </ul>
+                            
+                            <div class="key-concepts">
+                                <strong>🔑 Негізгі функциялар:</strong><br>
+                                1. Танымдық - зерттеу<br>
+                                2. Болжамдық - болжау<br>
+                                3. Саяси әлеуметтену - дайындау<br>
+                                4. Практикалық - шешім қабылдау<br>
+                                5. Идеологиялық - құндылықтар
+                            </div>
+                            
+                            <h4>Зерттеу әдістері:</h4>
+                            <p><strong>Салыстырмалы әдіс</strong> - әр елдердің саяси жүйелерін салыстыру</p>
+                            <p><strong>Кроссұлттық талдау</strong> - әмбебап заңдылықтарды табу</p>
+                            
+                            <div class="example-box">
+                                <strong>💡 Мысал:</strong> АҚШ-тың президенттік жүйесін Германияның парламенттік жүйесімен салыстыру
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-section">
+                        <h3>🎥 Видеолекциялар</h3>
+                        <div class="video-grid">
+                            <div class="video-card">
+                                <div class="video-icon">▶</div>
+                                <h4>Саясаттану ғылымы</h4>
+                                <p>45 минут</p>
+                            </div>
+                            <div class="video-card">
+                                <div class="video-icon">▶</div>
+                                <h4>Зерттеу әдістері</h4>
+                                <p>40 минут</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="test-section">
+                        <h3>📝 Тест</h3>
+                        <form class="test-form" data-week="1">
+                            <div class="question">
+                                <div class="question-text">1. Саясаттанудың негізгі зерттеу пәні қандай?</div>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="a">
+                                        <span>Экономика</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="b">
+                                        <span>Билік және оның құрылымы</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="c">
+                                        <span>Мәдениет</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="question">
+                                <div class="question-text">2. Салыстырмалы әдістің мақсаты не?</div>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="radio" name="q2" value="a">
+                                        <span>Бір елді зерттеу</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q2" value="b">
+                                        <span>Әр елдерді салыстыру</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q2" value="c">
+                                        <span>Тарихты зерттеу</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="btn" onclick="checkTest(this)">Тексеру</button>
+                            <button type="button" class="btn" onclick="resetTest(this)">Қайталау</button>
+                            
+                            <div class="test-result">
+                                <div class="score"></div>
+                                <p class="message"></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Week 2 -->
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">2-апта</span>
+                    <h2 class="week-title">Саяси билік және жүйелер</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Теориялық материал</h3>
+                        <div class="theory-content">
+                            <div class="definition-box">
+                                <strong>Саяси билік</strong> - қоғамды басқару және ресурстарды бөлу қабілеті.
+                            </div>
+                            
+                            <h4>М.Вебер бойынша легитимность:</h4>
+                            <ol>
+                                <li><strong>Дәстүрлі</strong> - дәстүрге негізделген (Монархиялар)</li>
+                                <li><strong>Харизмалық</strong> - лидердің қасиеттеріне (Революция)</li>
+                                <li><strong>Рационалды-заңды</strong> - заңдарға (Демократия)</li>
+                            </ol>
+                            
+                            <div class="key-concepts">
+                                <strong>🔑 Монтескье - Билік бөлінуі:</strong><br>
+                                • Заң шығарушы - Парламент<br>
+                                • Атқарушы - Үкімет<br>
+                                • Сот - Соттар
+                            </div>
+                            
+                            <h4>Д.Истон моделі:</h4>
+                            <p><strong>Кіріс</strong> (талаптар + қолдау) → <strong>Саяси жүйе</strong> (институттар) → <strong>Шығыс</strong> (заңдар, шешімдер)</p>
+                            
+                            <div class="example-box">
+                                <strong>💡 АҚШ тепе-теңдік жүйесі:</strong> Президент министрлерді тағайындайды, бірақ Сенат растайды. Конгресс заң қабылдайды, Президент вето қоя алады.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="test-section">
+                        <h3>📝 Тест</h3>
+                        <form class="test-form" data-week="2">
+                            <div class="question">
+                                <div class="question-text">1. Биліктің қандай түрі заңдарға негізделген?</div>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="a">
+                                        <span>Дәстүрлі</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="b">
+                                        <span>Рационалды-заңды</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="c">
+                                        <span>Харизмалық</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="btn" onclick="checkTest(this)">Тексеру</button>
+                            <button type="button" class="btn" onclick="resetTest(this)">Қайталау</button>
+                            
+                            <div class="test-result">
+                                <div class="score"></div>
+                                <p class="message"></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Week 3 -->
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">3-апта</span>
+                    <h2 class="week-title">Саяси режимдер</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Теориялық материал</h3>
+                        <div class="theory-content">
+                            <h4>ДЕМОКРАТИЯ</h4>
+                            <div class="definition-box">
+                                Халық егемендігі, адам құқықтары, билік бөлінуі, плюрализм
+                            </div>
+                            
+                            <h4>АВТОРИТАРИЗМ</h4>
+                            <p>Билік концентрациясы, оппозиция шектелген, сайлаулар иммитация</p>
+                            
+                            <h4>ТОТАЛИТАРИЗМ</h4>
+                            <div class="key-concepts">
+                                <strong>Белгілері:</strong><br>
+                                1. Ресми идеология<br>
+                                2. Массалық партия<br>
+                                3. Полициялық бақылау<br>
+                                4. БАҚ монополиясы<br>
+                                5. Қару монополиясы<br>
+                                6. Орталық экономика
+                            </div>
+                            
+                            <div class="example-box">
+                                <strong>Айырмашылық:</strong> Авторитаризмде жеке өмір салыстырмалы еркін, тоталитаризмде толық бақылау
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Weeks 4-15 compressed for space -->
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">4-апта</span>
+                    <h2 class="week-title">Демократия теориясы</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Демократия принциптері</h3>
+                        <div class="theory-content">
+                            <div class="definition-box">
+                                Р.Даль полиархиясы: дауыс беру, сайлану құқығы, еркін сайлаулар, еркін БАҚ, қауымдастықтар құру бостандығы
+                            </div>
+                            <h4>Демократия түрлері:</h4>
+                            <ul>
+                                <li>Тікелей (референдум)</li>
+                                <li>Өкілді (парламент)</li>
+                                <li>Делиберативті (пікірталас)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">5-апта</span>
+                    <h2 class="week-title">Саяси транзитология</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Транзит кезеңдері</h3>
+                        <div class="theory-content">
+                            <ol>
+                                <li><strong>Либерализация</strong> - репрессиялар әлсірейді</li>
+                                <li><strong>Транзит</strong> - көпартиялық сайлаулар</li>
+                                <li><strong>Консолидация</strong> - демократия нығаяды</li>
+                            </ol>
+                            <div class="key-concepts">
+                                Посткеңестік елдерде қос транзит: саяси + экономикалық
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">6-апта</span>
+                    <h2 class="week-title">Саяси партиялар</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Партиялардың функциялары</h3>
+                        <div class="theory-content">
+                            <ul>
+                                <li>Мүдделерді білдіру</li>
+                                <li>Саяси әлеуметтену</li>
+                                <li>Элитаны жинау</li>
+                                <li>Үкімет құру</li>
+                            </ul>
+                            <h4>Партиялық жүйелер:</h4>
+                            <p>• Бір партиялық (тоталитаризм)<br>
+                            • Екі партиялық (АҚШ, Ұлыбритания)<br>
+                            • Көп партиялық (Германия, Нидерланды)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">7-апта</span>
+                    <h2 class="week-title">Сайлау жүйелері</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Жүйелер түрлері</h3>
+                        <div class="theory-content">
+                            <div class="definition-box">
+                                <strong>Мажоритарлық:</strong> Көп дауыс алған жеңеді (Ұлыбритания, АҚШ)
+                            </div>
+                            <div class="definition-box">
+                                <strong>Пропорционалдық:</strong> Дауыс пайызына сәйкес орын (Нидерланды, Израиль)
+                            </div>
+                            <div class="definition-box">
+                                <strong>Аралас:</strong> Екі жүйе үйлесімі (Германия, Жапония)
+                            </div>
+                            <h4>М.Дюверженің заңдары:</h4>
+                            <p>Мажоритарлық → екі партия<br>
+                            Пропорционалдық → көп партия</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">8-апта</span>
+                    <h2 class="week-title">Аралық бақылау</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📝 Қайталау</h3>
+                        <div class="theory-content">
+                            <h4>1-7 апталар:</h4>
+                            <ul>
+                                <li>Саясаттану негіздері</li>
+                                <li>Саяси билік</li>
+                                <li>Саяси режимдер</li>
+                                <li>Демократия</li>
+                                <li>Транзитология</li>
+                                <li>Партиялар</li>
+                                <li>Сайлау жүйелері</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">9-апта</span>
+                    <h2 class="week-title">Саяси мәдениет</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Г.Алмонд пен С.Верба</h3>
+                        <div class="theory-content">
+                            <h4>Саяси мәдениет түрлері:</h4>
+                            <ol>
+                                <li><strong>Парохиялық:</strong> Саяси жүйені білмейді</li>
+                                <li><strong>Субъектілі:</strong> Біледі, бірақ пассивті</li>
+                                <li><strong>Қатысушылық:</strong> Белсенді қатысады</li>
+                                <li><strong>Азаматтық:</strong> Үшеуінің тепе-теңдігі</li>
+                            </ol>
+                            <h4>Саяси әлеуметтену агенттері:</h4>
+                            <p>Отбасы, мектеп, БАҚ, партиялар, діни ұйымдар</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">10-апта</span>
+                    <h2 class="week-title">Мемлекеттік саясат</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Саясат циклі</h3>
+                        <div class="theory-content">
+                            <ol>
+                                <li>Мәселені анықтау</li>
+                                <li>Қалыптастыру</li>
+                                <li>Шешім қабылдау</li>
+                                <li>Іске асыру</li>
+                                <li>Бағалау</li>
+                            </ol>
+                            <h4>Т.Лоуи бойынша түрлері:</h4>
+                            <ul>
+                                <li>Бөлу саясаты (инфрақұрылым)</li>
+                                <li>Қайта бөлу (салық)</li>
+                                <li>Реттеу (заңдар)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">11-апта</span>
+                    <h2 class="week-title">Президент институты</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Үкімет формалары</h3>
+                        <div class="theory-content">
+                            <div class="key-concepts">
+                                <strong>Президенттік:</strong> Президент халық сайлайды, парламентке тәуелді емес (АҚШ)
+                            </div>
+                            <div class="key-concepts">
+                                <strong>Парламенттік:</strong> Үкімет парламентке тәуелді (Германия)
+                            </div>
+                            <div class="key-concepts">
+                                <strong>Аралас:</strong> Президент пен премьер екеуі де билікте (Франция)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">12-апта</span>
+                    <h2 class="week-title">Мемлекеттік құрылыс</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Құрылыс формалары</h3>
+                        <div class="theory-content">
+                            <h4>Унитарлы мемлекет:</h4>
+                            <p>Бірыңғай конституция, бір азаматтық, орталықтандырылған (Франция, Жапония)</p>
+                            
+                            <h4>Федерация:</h4>
+                            <p>Екі деңгейлі билік, субъектілердің өз конституциясы, өкілеттіктер бөлінген (АҚШ, Германия, Ресей)</p>
+                            
+                            <div class="example-box">
+                                <strong>Мысалдар:</strong> АҚШ - 50 штат, Германия - 16 земля, Ресей - 85 субъект
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">13-апта</span>
+                    <h2 class="week-title">Мемлекеттік қызмет</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📖 Мемқызмет үлгілері</h3>
+                        <div class="theory-content">
+                            <h4>Веберлік бюрократия:</h4>
+                            <ul>
+                                <li>Иерархия</li>
+                                <li>Ережелер</li>
+                                <li>Меритократия</li>
+                                <li>Бейтараптық</li>
+                            </ul>
+                            
+                            <h4>Реформалар:</h4>
+                            <p>Тиімділікті арттыру, жемқорлыққа қарсы күрес, цифрландыру, қызметті жақсарту</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="week-card">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <div style="display:flex; align-items:center;">
+                    <span class="week-number">14-15</span>
+                    <h2 class="week-title">Қорытынды емтихан</h2>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="week-content">
+                <div class="week-body">
+                    <div class="theory-section">
+                        <h3>📚 Барлық тақырыптар</h3>
+                        <div class="theory-content">
+                            <ol>
+                                <li>Саясаттану негіздері</li>
+                                <li>Саяси билік</li>
+                                <li>Саяси режимдер</li>
+                                <li>Демократия</li>
+                                <li>Транзитология</li>
+                                <li>Партиялар</li>
+                                <li>Сайлау жүйелері</li>
+                                <li>Саяси мәдениет</li>
+                                <li>Мемлекеттік саясат</li>
+                                <li>Президент институты</li>
+                                <li>Мемлекеттік құрылыс</li>
+                                <li>Мемлекеттік қызмет</li>
+                            </ol>
+                            
+                            <div class="key-concepts">
+                                <strong>Емтихан форматы:</strong> Компьютерлік тест, 60 сұрақ, барлық тақырыптар
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025-2026 | PSCP 2106 Саясаттану</p>
+        <p>Оқытушы: Тәжіғалиева Г.Қ. | gulzira_tazihigalieva@aiu.edu.kz</p>
+    </footer>
+    
+    <script>
+        // Correct answers
+        const answers = {
+            '1': ['b', 'b'],
+            '2': ['b']
+        };
+        
+        function toggleWeek(header) {
+            const card = header.parentElement;
+            const wasActive = card.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.week-card').forEach(c => {
+                c.classList.remove('active');
+            });
+            
+            // Open clicked if wasn't active
+            if (!wasActive) {
+                card.classList.add('active');
+            }
+        }
+        
+        function checkTest(btn) {
+            const form = btn.closest('.test-form');
+            const week = form.dataset.week;
+            const questions = form.querySelectorAll('.question');
+            let score = 0;
+            let total = questions.length;
+            
+            questions.forEach((q, i) => {
+                const selected = q.querySelector('input:checked');
+                const options = q.querySelectorAll('.option');
+                
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                
+                if (selected) {
+                    const answer = selected.value;
+                    const correct = answers[week][i];
+                    
+                    if (answer === correct) {
+                        score++;
+                        selected.closest('.option').classList.add('correct');
+                    } else {
+                        selected.closest('.option').classList.add('incorrect');
+                        options.forEach(opt => {
+                            if (opt.querySelector('input').value === correct) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                    }
+                }
+            });
+            
+            const result = form.querySelector('.test-result');
+            result.querySelector('.score').textContent = `${score}/${total}`;
+            
+            let msg = '';
+            const pct = (score/total) * 100;
+            if (pct === 100) msg = '🎉 Тамаша!';
+            else if (pct >= 70) msg = '👏 Жақсы!';
+            else if (pct >= 50) msg = '📖 Қанағаттанарлық';
+            else msg = '💪 Қайталаңыз';
+            
+            result.querySelector('.message').textContent = msg;
+            result.classList.add('show');
+        }
+        
+        function resetTest(btn) {
+            const form = btn.closest('.test-form');
+            form.querySelectorAll('input').forEach(inp => inp.checked = false);
+            form.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+            });
+            form.querySelector('.test-result').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
